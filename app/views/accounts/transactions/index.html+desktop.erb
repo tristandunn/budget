@@ -1,7 +1,7 @@
 <% content_for :title, @account.name %>
 
 <div class="flex h-dvh">
-  <%= render "shared/sidebar", budget: @budget, account_id: @account.id %>
+  <%= render "shared/sidebar", budget: @budget, user: Current.user, account_id: @account.id %>
 
   <main
     class="flex min-w-0 flex-1 flex-col overflow-hidden bg-white"

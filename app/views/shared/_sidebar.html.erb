@@ -1,4 +1,4 @@
-<%# locals: (budget:, account_id: nil) %>
+<%# locals: (budget:, user:, account_id: nil) %>
 <%= render "shared/dialog", id: "transaction_dialog" %>
 
 <%= render "shared/dialog", id: "payees_dialog", dismissable: true %>
@@ -38,7 +38,7 @@
         </svg>
       </span>
 
-      <span class="block truncate text-xs text-indigo-300"><%= Current.user.email %></span>
+      <span class="block truncate text-xs text-indigo-300"><%= user.email %></span>
     </button>
 
     <%= link_to new_budget_transaction_path(budget, account_id: account_id),
