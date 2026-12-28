@@ -4,7 +4,7 @@ require "rails_helper"
 
 describe "shared/_sidebar.html.erb" do
   subject(:html) do
-    render partial: "shared/sidebar", locals: { budget: budget, account_id: account_id }
+    render partial: "shared/sidebar", locals: { budget: budget, user: user, account_id: account_id }
 
     rendered
   end
@@ -107,7 +107,7 @@ describe "shared/_sidebar.html.erb" do
     )
   end
 
-  it "renders the current user email" do
+  it "renders the user email" do
     expect(html).to have_text("person@example.com")
   end
 

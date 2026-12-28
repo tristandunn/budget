@@ -1,5 +1,5 @@
 <%# locals: () %>
-<script nonce="<%= request.content_security_policy_nonce %>">
+<script nonce="<%= content_security_policy_nonce %>">
   (function() {
     try {
       var ids = JSON.parse(localStorage.getItem("budget:collapsed-sections") || "[]");
