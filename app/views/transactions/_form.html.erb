@@ -205,7 +205,7 @@
             data-frequency-picker-target="display"
             class="text-base <%= form.frequency.present? ? "text-taupe-800" : "text-taupe-400" %>"
           >
-            <%= t("transactions.frequency.labels.#{form.frequency || "never"}") %>
+            <%= t("transactions.frequency.labels.#{form.frequency.presence || "never"}") %>
           </span>
         </div>
 
