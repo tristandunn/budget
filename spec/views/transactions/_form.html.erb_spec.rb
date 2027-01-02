@@ -106,6 +106,18 @@ describe "transactions/_form.html.erb" do
     )
   end
 
+  context "when the submitted frequency is blank" do
+    let(:form) { TransactionForm.new(budget: subcategory.budget, frequency: "", subcategory: subcategory) }
+
+    it "shows the frequency placeholder" do
+      expect(html).to have_css(
+        "[data-frequency-picker-target='display']",
+        exact_text:   t("transactions.frequency.labels.never"),
+        normalize_ws: true
+      )
+    end
+  end
+
   it "renders the memo field" do
     expect(html).to have_field("transaction_form_memo")
   end
